@@ -1684,88 +1684,237 @@ body.search-open {
 }
 
 
-/* =========================================================
-   EVERAFTER PREMIUM CATEGORY + PRODUCT IMAGE SYSTEM
-========================================================= */
+        /* =====================================================
+           PREMIUM CATEGORY CARDS (ULTIMATE FIX)
+        ===================================================== */
 
-#categoryGrid {
-    display: grid;
-    grid-template-columns:
-        repeat(
-            4,
-            minmax(0, 1fr)
-        );
+        .everafter-homepage-catalog .everafter-home-category-grid {
+            display: grid !important;
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            gap: 28px !important;
+            max-width: 1240px !important;
+            margin: 0 auto !important;
+            padding: 0 26px !important;
+        }
 
-    gap: 22px;
-}
+        .everafter-homepage-catalog .everafter-home-category-card {
+            position: relative !important;
+            display: flex !important;
+            flex-direction: column !important;
+            background: #fff !important;
+            border: 1px solid rgba(184, 154, 103, 0.4) !important;
+            border-radius: 6px !important;
+            overflow: hidden !important;
+            text-decoration: none !important;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04) !important;
+            transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease !important;
+            height: 100% !important;
+        }
 
+        .everafter-homepage-catalog .everafter-home-category-card:hover {
+            transform: translateY(-6px) !important;
+            border-color: rgba(184, 154, 103, 0.9) !important;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1) !important;
+        }
 
-#categoryGrid > * {
-    position: relative;
+        /* 1. Image Container */
+        .everafter-homepage-catalog .everafter-home-category-card-image {
+            position: relative !important;
+            width: 100% !important;
+            height: 420px !important; /* Fixed height */
+            background-size: cover !important; 
+            background-position: center !important;
+            background-color: #1d1c1a !important;
+            flex-shrink: 0 !important;
+        }
 
-    overflow: hidden;
+        .everafter-homepage-catalog .everafter-home-category-card-image img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important; /* Forces image to fill */
+            display: block !important;
+            transition: transform 1.2s ease !important;
+        }
 
-    min-width: 0;
+        .everafter-homepage-catalog .everafter-home-category-card:hover .everafter-home-category-card-image img {
+            transform: scale(1.06) !important;
+        }
 
-    background:
-        #ffffff;
+        /* 2. Dark Gradient Overlay */
+        .everafter-homepage-catalog .everafter-home-category-card-image::after {
+            content: "" !important;
+            position: absolute !important;
+            inset: 0 !important;
+            background: linear-gradient(to top, rgba(10, 9, 8, 0.95) 0%, rgba(10, 9, 8, 0.4) 50%, transparent 100%) !important;
+            z-index: 1 !important;
+            pointer-events: none !important;
+        }
 
-    border:
-        1px solid var(--ea-border);
+        /* 3. Premium Gold Inner Frame */
+        .everafter-homepage-catalog .everafter-home-category-card-image::before {
+            content: "" !important;
+            position: absolute !important;
+            inset: 16px !important;
+            border: 1px solid rgba(215, 188, 134, 0.35) !important;
+            z-index: 2 !important;
+            pointer-events: none !important;
+            transition: border-color 0.4s ease !important;
+        }
 
-    border-radius:
-        22px;
+        .everafter-homepage-catalog .everafter-home-category-card:hover .everafter-home-category-card-image::before {
+            border-color: rgba(215, 188, 134, 0.9) !important;
+        }
 
-    box-shadow:
-        0 10px 30px rgba(30,24,17,.06);
+        /* 4. THE TITLE (Locked to the bottom of the image) */
+        .everafter-homepage-catalog .everafter-home-category-card-title {
+            position: absolute !important;
+            /* 420px is image height. This locks text 28px from bottom of image */
+            bottom: calc(100% - 420px + 28px) !important; 
+            left: 28px !important;
+            right: 28px !important;
+            z-index: 3 !important;
+            margin: 0 !important;
+            color: #ffffff !important;
+            font-family: Georgia, "Times New Roman", serif !important;
+            font-size: 32px !important; 
+            font-weight: 400 !important;
+            line-height: 1.1 !important;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.6) !important;
+            pointer-events: none !important;
+            white-space: nowrap !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+        }
 
-    transition:
-        transform .3s ease,
-        box-shadow .3s ease,
-        border-color .3s ease;
-}
+        /* 5. The White Content Footer */
+        .everafter-homepage-catalog .everafter-home-category-card-content {
+            position: static !important; /* RESET */
+            background: #fff !important;
+            padding: 24px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            flex-grow: 1 !important;
+            z-index: 4 !important;
+        }
 
+        /* Number 01 */
+        .everafter-homepage-catalog .everafter-home-category-number {
+            position: static !important; /* RESET */
+            display: inline-block !important;
+            color: var(--dw-gold-dark) !important;
+            font-family: sans-serif !important;
+            font-size: 11px !important;
+            letter-spacing: 2px !important;
+            font-weight: 600 !important;
+            margin: 0 !important;
+        }
 
-#categoryGrid > *:hover {
-    transform:
-        translateY(-6px);
+        .everafter-homepage-catalog .everafter-home-category-number::after {
+            content: "" !important;
+            display: inline-block !important;
+            width: 20px !important;
+            height: 1px !important;
+            margin: 0 12px !important;
+            vertical-align: middle !important;
+            background: rgba(184, 154, 103, .55) !important;
+        }
 
-    border-color:
-        #d5c5ad;
+        /* Handpicked label */
+        .everafter-homepage-catalog .everafter-home-category-card-label {
+            position: static !important; /* RESET */
+            display: inline-block !important;
+            color: var(--dw-muted) !important;
+            font-size: 0 !important;
+            font-weight: 700 !important;
+            letter-spacing: 2.5px !important;
+            text-transform: uppercase !important;
+            margin: 0 !important;
+        }
 
-    box-shadow:
-        0 20px 45px rgba(30,24,17,.12);
-}
+        .everafter-homepage-catalog .everafter-home-category-card-label::before {
+            content: "Handpicked" !important;
+            font-size: 9px !important;
+        }
 
+        /* Description - THIS WAS THE BUG! It was floating over the text below. */
+        .everafter-homepage-catalog .everafter-home-category-card-description {
+            position: static !important; /* Forces it back into normal flow */
+            margin: 16px 0 20px !important;
+            color: var(--dw-muted) !important;
+            font-size: 13px !important;
+            line-height: 1.6 !important;
+            display: -webkit-box !important;
+            -webkit-line-clamp: 2 !important;
+            -webkit-box-orient: vertical !important;
+            overflow: hidden !important;
+        }
 
-#categoryGrid > * img {
-    width:
-        100%;
+        /* "Discover Collection" Button */
+        .everafter-homepage-catalog .everafter-home-category-card-button {
+            position: static !important; /* RESET */
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+            margin-top: auto !important;
+            color: var(--dw-charcoal) !important;
+            font-size: 0 !important;
+            font-weight: 800 !important;
+            letter-spacing: 2.4px !important;
+            text-transform: uppercase !important;
+            text-decoration: none !important;
+            transition: color .3s ease, gap .3s ease !important;
+        }
 
-    height:
-        300px;
+        .everafter-homepage-catalog .everafter-home-category-card-button::before {
+            content: "Discover Collection" !important;
+            font-size: 10px !important;
+        }
 
-    display:
-        block;
+        .everafter-homepage-catalog .everafter-home-category-card-button::after {
+            content: "→" !important;
+            font-size: 14px !important;
+            transition: transform .3s ease !important;
+        }
 
-    object-fit:
-        cover;
+        .everafter-homepage-catalog .everafter-home-category-card:hover .everafter-home-category-card-button {
+            color: var(--dw-gold-dark) !important;
+            gap: 14px !important;
+        }
 
-    object-position:
-        center;
+        .everafter-homepage-catalog .everafter-home-category-card:hover .everafter-home-category-card-button::after {
+            transform: translateX(4px) !important;
+        }
 
-    background:
-        #f3eee6;
+        /* Mobile Adjustments */
+        @media (max-width: 1080px) {
+            .everafter-homepage-catalog .everafter-home-category-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+            .everafter-homepage-catalog .everafter-home-category-card-image {
+                height: 380px !important;
+            }
+            .everafter-homepage-catalog .everafter-home-category-card-title {
+                bottom: calc(100% - 380px + 24px) !important; 
+                font-size: 28px !important;
+            }
+        }
 
-    transition:
-        transform .6s ease;
-}
+        @media (max-width: 640px) {
+            .everafter-homepage-catalog .everafter-home-category-grid {
+                grid-template-columns: 1fr !important;
+            }
+            .everafter-homepage-catalog .everafter-home-category-card-image {
+                height: 340px !important;
+            }
+            .everafter-homepage-catalog .everafter-home-category-card-title {
+                bottom: calc(100% - 340px + 24px) !important;
+                font-size: 26px !important;
+            }
+        }
 
-
-#categoryGrid > *:hover img {
-    transform:
-        scale(1.04);
-}
+        /* =====================================================
+           FEATURED PRODUCTS
+        ===================================================== */
 
 
 /* =========================================================

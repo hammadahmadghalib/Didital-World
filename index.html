@@ -3508,6 +3508,54 @@
         src="js/homepage-catalog.js?v=7"
     ></script>
 
+        <script>
+    (function () {
+        const SKIP = /logo|icon|avatar|banner|hero|sprite|flag|payment|social/i;
+
+        function fixImg(img) {
+            const cls = (img.className || "").toString();
+            const src = (img.getAttribute("src") || "").toLowerCase();
+            if (SKIP.test(cls) || SKIP.test(src)) return;
+            
+            // DO NOT touch images inside the category cards
+            if (img.closest('.everafter-home-category-card')) return;
+
+            img.style.setProperty("object-fit", "contain", "important");
+            img.style.setProperty("object-position", "center", "important");
+            img.style.setProperty("background-color", "#f8f8f8", "important");
+        }
+
+        function fixBackgroundEl(el) {
+            const style = el.getAttribute("style") || "";
+            if (!style.includes("background-image")) return;
+
+            // DO NOT touch background images inside the category cards
+            if (el.closest('.everafter-home-category-card')) return;
+
+            el.style.setProperty("background-size", "contain", "important");
+            el.style.setProperty("background-repeat", "no-repeat", "important");
+            el.style.setProperty("background-position", "center", "important");
+            el.style.setProperty("background-color", "#f8f8f8", "important");
+        }
+
+        function sweep(root) {
+            (root.querySelectorAll ? root.querySelectorAll("img") : []).forEach(fixImg);
+            (root.querySelectorAll ? root.querySelectorAll("[style*='background-image']") : []).forEach(fixBackgroundEl);
+        }
+
+        sweep(document);
+
+        new MutationObserver((mutations) => {
+            for (const m of mutations) {
+                m.addedNodes.forEach(node => {
+                    if (node.nodeType !== 1) return;
+                    if (node.tagName === "IMG") fixImg(node);
+                    if (node.querySelectorAll) sweep(node);
+                });
+            }
+        }).observe(document.body, { childList: true, subtree: true });
+    })();
+    </script>
 
 </body>
 
