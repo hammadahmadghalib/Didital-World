@@ -76,28 +76,6 @@ A modern wedding invitation e-commerce platform designed to help customers explo
 
 ![Order Management](screenshots/order-management.png)
 
-## Project Structure
-
-```text
-Didital-World/
-├── admin/
-├── app/
-├── css/
-├── js/
-├── public/
-├── supabase/
-├── screenshots/
-│   ├── header.png
-│   ├── products.png
-│   ├── costumer-login.png
-│   ├── order.png
-│   ├── admin-dashboard.png
-│   ├── product-addition.png
-│   ├── category-addition.png
-│   └── order-management.png
-└── README.md
-```
-
 ## Backend & Database
 
 Supabase powers the platform's backend services, including:
