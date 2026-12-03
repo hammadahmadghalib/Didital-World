@@ -1025,6 +1025,34 @@
     } from "./js/supabase.js";
 
 
+    /* Google ya Supabase login ke baad error bheje to usay address se parh kar dikhayein */
+    function showLoginErrorFromUrl() {
+
+        const params = new URLSearchParams(
+            window.location.hash.replace(/^#/, "") || window.location.search
+        );
+
+        const message =
+            params.get("error_description") || params.get("error");
+
+        if (!message) return;
+
+        const box = document.getElementById("authMessage");
+
+        if (box) {
+            box.textContent = "Login failed: " + message;
+            box.className = "auth-message premium-auth-message error";
+        }
+
+        console.error("Login error from URL:", message);
+
+        history.replaceState(null, "", window.location.pathname);
+
+    }
+
+    showLoginErrorFromUrl();
+
+
     async function checkExistingSession() {
 
         const {
