@@ -50,8 +50,10 @@ googleButton.addEventListener(
             "Opening Google..."
         );
 
+        /* GitHub Pages par site /Didital-World/ folder ke andar hoti hai,
+           is liye origin ke bajaye is page ke relative address se banayein */
         const redirectTo =
-            `${window.location.origin}/account.html`;
+            new URL("account.html", window.location.href).href;
 
         const {
             error
