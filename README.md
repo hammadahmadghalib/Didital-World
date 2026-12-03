@@ -52,7 +52,7 @@ A modern wedding invitation e-commerce platform designed to help customers explo
 
 **Customer Login**
 
-![Customer Login](screenshots/costumer-login.png)
+![Customer Login](screenshots/customer-login.png)
 
 **Customer Order Form**
 
